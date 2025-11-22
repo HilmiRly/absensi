@@ -1,0 +1,91 @@
+<x-guest-layout>
+
+
+    <!-- Session Status -->
+    <x-auth-session-status class="mb-4" :status="session('status')" />
+    
+    <!-- TAMBAHAN: Judul dan Ikon -->
+    <div class="flex flex-col items-center mb-6">
+        <!-- Anda bisa ganti emoji 📅 dengan <img> ikon Anda sendiri -->
+        <a href="/">
+    <!-- GANTI DENGAN KODE INI -->
+    <img src="{{ asset('images/download (2).png') }}" alt="Logo Aplikasi" width="118" height="110">
+    <!-- Sesuaikan 'w-20 h-20' (lebar/tinggi) dengan ukuran logo Anda -->
+</a>
+        <h2 class="font-semibold text-2xl text-gray-800">
+            Absensi Online
+        </h2>
+    </div>
+
+    <form method="POST" action="{{ route('login') }}">
+        @csrf
+
+        <!-- Email Address -->
+        <div>
+            <x-input-label for="email" :value="__('Email')" />
+            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autofocus autocomplete="username" />
+            <x-input-error :messages="$errors->get('email')" class="mt-2" />
+        </div>
+
+        <!-- Password -->
+        <div class="mt-4">
+            <x-input-label for="password" :value="__('Password')" />
+            <x-text-input id="password" class="block mt-1 w-full"
+                            type="password"
+                            name="password"
+                            required autocomplete="current-password" />
+            <x-input-error :messages="$errors->get('password')" class="mt-2" />
+        </div>
+
+        <!-- Remember Me -->
+        <div class="block mt-4">
+            <label for="remember_me" class="inline-flex items-center">
+                <input id="remember_me" type="checkbox" class="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500" name="remember">
+                <span class="ms-2 text-sm text-gray-600">{{ __('Remember me') }}</span>
+            </label>
+        </div>
+
+        <div class="flex items-center justify-end mt-4">
+            {{-- Kita sembunyikan link 'Forgot Password' agar lebih simpel
+            @if (Route::has('password.request'))
+                <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" href="{{ route('password.request') }}">
+                    {{ __('Forgot your password?') }}
+                </a>
+            @endif
+            --}}
+
+            <x-primary-button class="ms-3">
+                {{ __('Sign In') }}
+            </x-primary-button>
+        </div>
+    </form>
+
+    <!-- 
+    ==================================================
+    == TOMBOL KUSTOM SEPERTI DI CONTOH ANDA ==
+    ==================================================
+    -->
+    <div style="display: flex; justify-content: space-between; margin-top: 1rem; gap: 0.5rem;">
+
+    <!-- Tombol Register User (Hijau) -->
+    <a href="{{ route('register') }}" 
+       style="width: 100%; text-align: center; background-color: #28a745; color: white; padding: 8px 16px; text-decoration: none; border-radius: 6px; font-size: 0.8rem; text-transform: uppercase; font-weight: 600; letter-spacing: 0.1em;">
+        Register User
+    </a>
+
+    <!-- Tombol Presensi Masuk (Kuning) -->
+    <a href="{{ route('login') }}" 
+       style="width: 100%; text-align: center; background-color: #ffc107; color: black; padding: 8px 16px; text-decoration: none; border-radius: 6px; font-size: 0.8rem; text-transform: uppercase; font-weight: 600; letter-spacing: 0.1em;">
+        Presensi Masuk
+    </a>
+
+    <!-- Tombol Presensi Pulang (Biru) -->
+    <a href="{{ route('login') }}" 
+       style="width: 100%; text-align: center; background-color: #007bff; color: white; padding: 8px 16px; text-decoration: none; border-radius: 6px; font-size: 0.8rem; text-transform: uppercase; font-weight: 600; letter-spacing: 0.1em;">
+        Presensi Pulang
+    </a>
+</div>
+
+
+
+</x-guest-layout>
